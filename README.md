@@ -1,0 +1,1 @@
+# ayanet-smart-life
