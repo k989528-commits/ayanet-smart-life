@@ -3,37 +3,47 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101d38">
 <title>AYANET SMART LIFE</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f3f5fa;color:#17243b}
-header{background:#101d38;color:white;padding:22px 18px 28px}
+header{background:#101d38;color:white;padding:23px 20px 30px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:48px;height:48px;background:#d9aa45;color:#101d38;border-radius:13px;display:grid;place-items:center;font-size:30px;font-weight:bold}
-.brand h1{font-size:21px;letter-spacing:1px}
+.brand h1{font-size:22px;letter-spacing:1px}
 .brand p{font-size:11px;color:#e7bc62;margin-top:4px}
 .welcome{margin-top:30px}
-.welcome h2{font-size:25px;margin-bottom:8px}
+.welcome h2{font-size:26px;margin-bottom:9px}
 .welcome p{color:#d1d9e7;font-size:14px}
-main{padding:20px 16px 95px;max-width:650px;margin:auto}
-.section-title{font-size:18px;margin:8px 0 15px}
+main{max-width:650px;margin:auto;padding:22px 16px 105px}
+.page{display:none}
+.page.active{display:block}
+.section-title{font-size:19px;margin:8px 0 16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.card{background:white;padding:19px 15px;border-radius:15px;border:1px solid #e7eaf0;min-height:125px;box-shadow:0 3px 12px #101d380a}
-.card .symbol{font-size:27px;margin-bottom:12px}
-.card h3{font-size:15px;margin-bottom:6px}
+.card{background:white;padding:18px 14px;border-radius:15px;border:1px solid #e7eaf0;min-height:140px;box-shadow:0 3px 12px #101d380a}
+.card .symbol{font-size:28px;margin-bottom:12px}
+.card h3{font-size:15px;margin-bottom:7px}
 .card p{font-size:12px;color:#68748a;line-height:1.5}
 .banner{margin-top:23px;background:#172c4d;color:white;border-radius:16px;padding:21px}
 .banner h3{color:#e7bc62;margin-bottom:9px}
 .banner p{font-size:13px;line-height:1.6;color:#d8dfeb}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e5e8ef;display:flex;justify-content:space-around;padding:13px 5px;z-index:5}
-nav a{text-decoration:none;color:#536078;font-size:11px;text-align:center}
-nav span{display:block;font-size:21px;margin-bottom:4px}
-footer{text-align:center;color:#8992a3;font-size:11px;padding:20px}
+.action{display:inline-block;margin-top:14px;background:#d9aa45;color:#101d38;padding:11px 16px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
+.service{background:white;padding:17px;border-radius:13px;margin-bottom:12px;border:1px solid #e7eaf0}
+.service h3{font-size:15px;margin-bottom:6px}
+.service p{font-size:13px;color:#68748a;line-height:1.5}
+.account-box{background:white;padding:22px;border-radius:15px;line-height:1.7}
+.account-box p{font-size:14px;color:#68748a}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e5e8ef;display:flex;justify-content:space-around;padding:11px 5px;z-index:5}
+nav button{border:0;background:none;color:#536078;font-size:11px;cursor:pointer;min-width:65px}
+nav button span{display:block;font-size:21px;margin-bottom:4px}
+nav button.selected{color:#b18121;font-weight:bold}
+footer{text-align:center;color:#8992a3;font-size:11px;padding:25px}
 </style>
 </head>
 <body>
+
 <header>
  <div class="brand">
   <div class="logo">A</div>
@@ -49,41 +59,104 @@ footer{text-align:center;color:#8992a3;font-size:11px;padding:20px}
 </header>
 
 <main>
+
+<section id="home" class="page active">
  <h2 class="section-title">Explore AYANET</h2>
  <div class="grid">
-  <div class="card">
+  <div class="card" onclick="showPage('services')">
    <div class="symbol">🏪</div>
    <h3>Business</h3>
    <p>Smart tools for managing businesses.</p>
   </div>
-  <div class="card">
+  <div class="card" onclick="showPage('services')">
    <div class="symbol">📚</div>
    <h3>Learning</h3>
    <p>Discover learning opportunities.</p>
   </div>
-  <div class="card">
+  <div class="card" onclick="showPage('services')">
    <div class="symbol">💻</div>
    <h3>Digital Services</h3>
-   <p>Explore useful digital solutions.</p>
+   <p>Explore digital solutions.</p>
   </div>
-  <div class="card">
+  <div class="card" onclick="showPage('account')">
    <div class="symbol">⚙️</div>
    <h3>My Account</h3>
-   <p>Your personal settings and profile.</p>
+   <p>Your personal account area.</p>
   </div>
  </div>
-
  <div class="banner">
   <h3>Welcome to AYANET SMART LIFE</h3>
-  <p>One application. Multiple possibilities. We are building a connected world of business, education and digital solutions.</p>
+  <p>One application. Multiple possibilities. Discover business, education and digital solutions in one place.</p>
+  <button class="action" onclick="showPage('services')">Explore Services</button>
  </div>
- <footer>© 2026 AYANET SMART LIFE<br>Building Solutions Beyond Borders</footer>
+</section>
+
+<section id="services" class="page">
+ <h2 class="section-title">Our Services</h2>
+ <div class="service">
+  <h3>🏪 AYANET Shop Management</h3>
+  <p>Tools to manage products, sales, stock and shop operations.</p>
+ </div>
+ <div class="service">
+  <h3>🎓 AYANET School Manager</h3>
+  <p>Digital solutions for school administration and learning.</p>
+ </div>
+ <div class="service">
+  <h3>🎨 AYANET Design Studio</h3>
+  <p>Creative design and digital branding services.</p>
+ </div>
+ <div class="service">
+  <h3>💻 Digital Solutions</h3>
+  <p>Explore technology services and business solutions.</p>
+ </div>
+ <div class="banner">
+  <h3>More services coming soon</h3>
+  <p>We are building more tools to connect people and businesses.</p>
+ </div>
+</section>
+
+<section id="account" class="page">
+ <h2 class="section-title">My Account</h2>
+ <div class="account-box">
+  <h3>Welcome to AYANET</h3>
+  <p>Your personal account area will allow you to register, sign in and access your services.</p>
+  <p style="margin-top:14px">Account registration and secure login are coming in the next development stage.</p>
+ </div>
+</section>
+
+<footer>
+© 2026 AYANET SMART LIFE<br>
+Building Solutions Beyond Borders
+</footer>
+
 </main>
 
 <nav>
- <a href="#"><span>🏠</span>Home</a>
- <a href="#services"><span>📱</span>Services</a>
- <a href="#account"><span>👤</span>Account</a>
+ <button id="nav-home" class="selected" onclick="showPage('home')">
+  <span>🏠</span>Home
+ </button>
+ <button id="nav-services" onclick="showPage('services')">
+  <span>📱</span>Services
+ </button>
+ <button id="nav-account" onclick="showPage('account')">
+  <span>👤</span>Account
+ </button>
 </nav>
+
+<script>
+function showPage(page){
+ document.querySelectorAll('.page').forEach(function(section){
+  section.classList.remove('active');
+ });
+ document.getElementById(page).classList.add('active');
+
+ document.querySelectorAll('nav button').forEach(function(button){
+  button.classList.remove('selected');
+ });
+ document.getElementById('nav-'+page).classList.add('selected');
+ window.scrollTo(0,0);
+}
+</script>
+
 </body>
 </html>
